@@ -1,0 +1,116 @@
+hydra:
+  run:
+    dir: ckpts/uq/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: ckpts/uq/sweep/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+is_debug: false
+seed: 42
+
+logging:
+  backend: wandb   # wandb | tensorboard | null
+  wandb:
+    project: ICF_ML
+    wandb_run_name: sweep_wpc_seed_${seed}_${now:%Y-%m-%d}_${now:%H-%M-%S}
+    resume_id: null
+    mode: offline  # 'online' | 'offline' | 'disabled'
+    notes: ${model.name}__ckpt=${optim.finetune.init_ckpt}
+    # notes: ${model.name}__ckpt=${finetune.init_ckpt}
+
+exporter:
+  # Saving samples when training
+  n_save_samples: 0
+  save_per_updates: 200         # save checkpoint per updates
+  keep_last_n_checkpoints: 1  # -1 to keep all, 0 to not save intermediate, > 0 to keep last N checkpoints
+  last_per_updates: 200       # save last checkpoint per updates
+  save_best: true
+
+  out_dir: ckpts/uq/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  ema_dir: ckpts/uq/ema/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+data:
+  database_path: data/simu/merged.jsonl
+  target_quantities: [
+    'new_ablation_mass_avg_density',
+    'new_ablation_mass_avg_velocity',
+    'new_ablation_mass_avg_temperature',
+    'ablation_boundary',
+    'new_ablation_boundary_radius',
+  ]
+
+dataloader:
+  train_batch_size: 64
+  val_batch_size: 64
+  test_batch_size: 64
+
+  train_split:  0.75
+  val_split:    0.20
+  test_split:   0.05
+
+  num_workers: 64
+
+optim:
+  epochs: 10
+  learning_rate: 1e-4
+  start_lr: 1e-4
+  num_warmup_updates: 2     # warmup updates
+  grad_accumulation_steps: 1  # note: updates = steps / grad_accumulation_steps
+  max_grad_norm: 1.0          # gradient clipping
+  patience: 100               # early stopping patience
+
+  ema:
+    use_ema: false
+    ema_decay: 0.999
+
+  loss_lambdas:
+    use_l2_decay: true
+    l2_decay_loss: 0.001
+
+    # loss_m: 0
+    # loss_p: 0
+    # loss_E: 0
+    loss_m: 1e18
+    loss_p: 1e-7
+    loss_E: 1e-17
+  
+  # 如果启用 finetune, 那么 model 中参数将作废, 
+  # 新的 model_cfg 将从 init_ckpt.parent / .hydra / config.yaml 中读取
+  finetune: 
+    enabled: false
+    init_ckpt: ""
+
+model:
+  # name: convmlp
+  # input_dim: 163
+  # output_dim: 800
+  # conv_chns: 64
+  # conv_layers: 20
+  # norm: RMSNorm
+  # dropout: 0.1
+  # skip_conn: true
+
+  # name: mlp
+  # input_dim: 163
+  # output_dim: 800
+  # hidden_dims: [256, 512, 512, 512, 512]
+  # norm: BatchNorm
+  # dropout: 0.1
+
+  # name: resmlp
+  # input_dim: 163
+  # output_dim: 800
+  # hidden_dim: 512
+  # hidden_layers: 5
+  # norm: RMSNorm
+  # dropout: 0.1
+
+  name: attentionmlp
+  input_dim: 163
+  output_dim: 800
+  hidden_dim: 256
+  attn_layers: 8
+  heads: 8
+  dim_head: 32
+  dropout: 0.1
+  rope_time_tokens: 160
+  rope_theta: 1000.0

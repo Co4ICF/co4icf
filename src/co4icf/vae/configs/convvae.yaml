@@ -1,0 +1,56 @@
+hydra:
+  run:
+    dir: ckpts/convvae/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: ckpts/convvae/sweep/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+seed: 42
+
+logging:
+  backend: wandb
+  wandb:
+    project: ICF_VAE
+    wandb_run_name: convvae_${now:%Y-%m-%d}_${now:%H-%M-%S}
+    resume_id: null
+    mode: offline
+    notes: ""
+
+exporter:
+  # Saving samples when training
+  n_save_samples: 5
+  eval_interval: 10
+  save_interval: 50
+  keep_last_n_checkpoints: 1  # -1 to keep all, 0 to not save intermediate, > 0 to keep last N checkpoints
+  save_best: true
+  out_dir: ckpts/convvae/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+data:
+  database_path: data/real/exp_raw_0.75.h5
+  include_target: false
+
+dataloader:
+  train_batch_size: 32
+  val_batch_size: 16
+  test_batch_size: 4
+  train_split: 0.85
+  val_split: 0.10
+  test_split: 0.05
+  num_workers: 0
+
+optim:
+  epochs: 500
+  learning_rate: 5.0e-4
+  beta: 0.05
+  beta_start: 0.0
+  beta_end: 0.05
+  beta_anneal_epochs: 200
+  patience: 50
+  max_grad_norm: 1.0
+  scheduler: null
+
+model:
+  name: convvae
+  input_dim: 160
+  latent_dim: 10
+  enc_channels: [32, 64, 128, 256]
+  non_negative_decoder: false

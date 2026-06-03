@@ -1,0 +1,19 @@
+input:
+  # Absolute path to the directory containing raw laser-shape CSVs
+  waveform_dir: /mnt/data/Learning/Documents/2025Au/高级专业研修课/icfcode/icf_ml_framework_/data/raw/R11-LaserShape-Clean-V1.0
+  # Absolute path to the target-thickness CSV
+  target_file: /mnt/data/Learning/Documents/2025Au/高级专业研修课/icfcode/icf_ml_framework_/data/raw/R11-Target-Clean-V1.0.csv
+
+output:
+  # Absolute path for the raw HDF5 output
+  h5_file: /mnt/data/Learning/Documents/2025Au/高级专业研修课/icfcode/icf_ml_framework_/data/real/exp_raw.h5
+  # Directory for filter-overview PNGs
+  plot_dir: /mnt/data/Learning/Documents/2025Au/高级专业研修课/icfcode/icf_ml_framework_/outputs/plots/raw2real
+
+params:
+  time_start: -6.0
+  time_end: 2.0
+  time_interval: 0.05
+  power_scale: 44.8        # 5.6 * 8
+  time_precision: 6
+  noise_threshold: 0.75

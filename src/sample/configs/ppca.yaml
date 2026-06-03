@@ -1,0 +1,19 @@
+n_samples: 1000
+input_h5: data/real/exp_raw_0.75.h5
+output_h5: data/real/combined_samples.h5
+save_mode: overwrite
+
+waveform:
+  type: PPCA
+  waveform_q: 8
+  random_seed: 42
+  batch_size: 20000
+
+target:
+  type: KDE
+  bandwidth_method: scott
+  quantile_low: 1.0
+  quantile_high: 99.0
+  log_transform: false
+  use_rejection_sampling: false
+  rejection_max_attempts: 1000

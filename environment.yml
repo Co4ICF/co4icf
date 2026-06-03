@@ -1,0 +1,6 @@
+channels:
+  - conda-forge
+  - defaults
+dependencies:
+  - gfortran=11.4.0
+  - libgfortran=3.0.0

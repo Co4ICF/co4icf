@@ -1,0 +1,46 @@
+# python cache
+__pycache__
+*.egg-info
+.ruff_cache
+
+# data & ckpts
+ckpts/
+data/
+docs/
+
+# logs & outputs & checkpoints
+outputs/
+logs
+wandb
+*.log
+*.err
+*.out
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.env
+.venv/
+venv/
+
+# IDE
+.cursor
+
+# data
+*.tar.gz
+*.csv
+*.npz
+*.h5
+*.jsonl
+*.parquet
+*.pth
+
+# misc
+tmp/
+datanew/
+
+# images
+*.png
+*.jpg

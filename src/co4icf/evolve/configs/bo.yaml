@@ -1,0 +1,23 @@
+env:
+  decoder_ckpt: ""
+  latent_dim: 10
+  surrogate_ckpt: ""
+  surrogate_config: ""
+  energy_threshold: 2.129e22
+  energy_penalty: 1e-19
+  device: "cuda"
+  r1: 0.05204
+  r2: 0.007009
+  r3: 0.001796
+
+bo:
+  n_init: 50
+  n_iter: 500
+  batch_size: 4
+  acq_function: "qEI"
+  ucb_beta: 0.2
+  seed: 42
+  z_lower: -3.0
+  z_upper: 3.0
+  log_interval: 10
+  save_dir: "./bo_results"

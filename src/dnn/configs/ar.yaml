@@ -1,0 +1,76 @@
+hydra:
+  run:
+    dir: ckpts/ar/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: ckpts/ar/sweep/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+is_debug: true
+seed: 42
+
+logging:
+  backend: wandb
+  wandb:
+    project: ICF_ML
+    wandb_run_name: ar_${model.name}_${now:%Y-%m-%d}_${now:%H-%M-%S}
+    resume_id: null
+    mode: online
+    notes: ${model.name}
+
+exporter:
+  save_per_updates: 500
+  keep_last_n_checkpoints: 0
+  last_per_updates: 500
+  save_best: true
+  out_dir: ckpts/ar/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+data:
+  database_path: data/simu/clean.jsonl
+  target_quantities: [TI_mean, V_mean, RHO_mean, RHORDT]
+  window_size: ${model.context_size}
+  window_stride: 32   # null = window_size
+
+dataloader:
+  train_batch_size: 64
+  val_batch_size: 64
+  test_batch_size: 64
+  train_split: 0.80
+  val_split: 0.15
+  test_split: 0.05
+  num_workers: 8
+
+optim:
+  epochs: 200
+  learning_rate: 1e-4
+  start_lr: 1e-4
+  num_warmup_updates: 2
+  grad_accumulation_steps: 1
+  max_grad_norm: 1.0
+  patience: 50
+
+  ema:
+    use_ema: false
+    ema_decay: 0.999
+
+  loss_lambdas:
+    use_l2_decay: true
+    l2_decay_loss: 0.001
+    loss_stop: 1.0
+    loss_m: 0
+    loss_p: 0
+    loss_E: 0
+
+  finetune:
+    enabled: false
+    init_ckpt: ''
+
+model:
+  name: artransformer
+  input_dim: 163
+  y_dim: 4
+  context_size: 64
+  d_model: 256
+  nhead: 8
+  num_layers: 6
+  dim_feedforward: 1024
+  dropout: 0.1
+  activation: gelu

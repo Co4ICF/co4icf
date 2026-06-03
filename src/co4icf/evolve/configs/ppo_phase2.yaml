@@ -1,0 +1,61 @@
+env:
+  decoder_ckpt: ""  # Path to VAE/SWAE decoder checkpoint
+  latent_dim: 10
+  surrogate_ckpt: ""  # Path to surrogate best_model.pth
+  surrogate_config: ""  # Path to surrogate .hydra/config.yaml
+  energy_threshold: 2.129e22
+  energy_penalty: 1e-19
+  target_density_range: [0.5, 1.0]
+  energy_budget_range: [0.8, 1.0]
+  device: "cuda"
+  r1: 0.05204
+  r2: 0.007009
+  r3: 0.001796
+  waveform_record_enabled: true
+  time_grid_h5: ""  # H5 file with TIME grid for recording
+  training_source: "ppo_phase2"
+
+ppo:
+  n_steps: 2048
+  batch_size: 64
+  n_epochs: 10
+  learning_rate: 0.0001
+  ent_coef: 0.02
+  clip_range: 0.3
+  gamma: 0.0
+  gae_lambda: 0.95
+  vf_coef: 0.5
+  max_grad_norm: 0.5
+  policy_net_arch: [64, 64]
+  device: "cuda"
+
+training:
+  total_timesteps: 500000
+  n_envs: 4
+  seed: 42
+  save_freq: 5000
+  log_dir: "./logs"
+  checkpoint_dir: "./checkpoints"
+  monitor_dir: "./monitors"
+  verbose: 1
+
+calibration:
+  enabled: true
+  frequency_updates: 3
+  surrogate_calibration_dir: "./calibration_data"
+  n_samples: 512
+  on_policy_ratio: 0.8
+  perturbation_std: 0.3
+  multi_workers: 25
+  finetune_epochs: 50
+  finetune_lr: 3.0e-6
+  finetune_batch_size: 64
+  finetune_patience: 30
+  finetune_max_grad_norm: 0.3
+  peak_error_enabled: false
+
+waveform_writer:
+  enabled: true
+  h5_path: "./actor_waveforms.h5"
+  flush_freq: 100
+  save_every: 10

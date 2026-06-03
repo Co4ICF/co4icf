@@ -1,0 +1,118 @@
+[build-system]
+requires = ["setuptools>=72.1.0", "wheel>=0.45.1"]
+build-backend = "setuptools.build_meta"
+
+# ---------------------------------------------------------------------------
+[project]
+name = "Co4ICF"
+version = "2.0"
+description = "Co-evolutionary framework for neural surrogate and RL optimization in ICF laser design."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [
+    { name = "Tengyue Zhang", email = "zhangty_23@sjtu.edu.cn" },
+    { name = "Jiatong Zhao", email = "zhaojiatong@sjtu.edu.cn" }
+]
+
+dependencies = [
+    "numpy>=2.3.0,<3.0.0",
+    "scipy>=1.16.0",
+    "pandas>=2.3.0",
+    "torch>=2.6.0",
+    "einops>=0.8.0",
+    "accelerate>=1.2.0",
+    "ema-pytorch>=0.7.0",
+    "x-transformers>=1.31.0",
+    "scikit-learn>=1.7.0",
+    "h5py>=3.14.0",
+    "matplotlib>=3.10.0",
+    "wandb>=0.22.0",
+    "omegaconf>=2.0.0",
+    "hydra-core>=1.3.0",
+    "streamlit>=1.43.0",
+    "tqdm>=4.67.0",
+    "pyyaml>=6.0.0",
+    "stable-baselines3>=2.8.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "ruff>=0.8.0",
+    "mypy>=1.7.0",
+    "nvitop>=1.3.0",
+]
+
+[project.scripts]
+icf-run            = "src.run:main"
+icf-sample         = "src.sampling:run_sampling"
+icf-plot-exp       = "src.util.plot_exp:plot_exp"
+icf-plot-sample    = "src.util.plot_sample:visualize_sampling_results"
+icf-plot-h5        = "src.util.plot_h5_database:plot_h5_database"
+icf-fort10-reader  = "src.fort10_reader:fort10_reader"
+icf-vae-eval       = "src.co4icf.vae.eval:main"
+icf-vae-infer      = "src.co4icf.vae.infer:main"
+icf-vae-sample     = "src.co4icf.vae.sample:main"
+icf-vae-analyze    = "src.co4icf.vae.analyze:main"
+icf-train-ppo      = "src.co4icf.evolve.train_ppo:main"
+icf-run-bo         = "src.co4icf.evolve.run_bo:main"
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu128" }
+
+[[tool.uv.index]]
+name     = "pytorch-cu124"
+url      = "https://download.pytorch.org/whl/cu124"
+explicit = true
+
+[[tool.uv.index]]
+name     = "pytorch-cu128"
+url      = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+# ---------------------------------------------------------------------------
+# setuptools 
+# ---------------------------------------------------------------------------
+[tool.setuptools]
+packages = [
+    "src",
+    "src.util",
+    "src.co4icf",
+    "src.co4icf.pipeline",
+    "src.co4icf.pipeline.ingest",
+    "src.co4icf.pipeline.benchmark",
+    "src.co4icf.pipeline.simu",
+    "src.co4icf.surrogate",
+    "src.co4icf.surrogate.dataset",
+    "src.co4icf.surrogate.model",
+    "src.co4icf.vae",
+    "src.co4icf.vae.dataset",
+    "src.co4icf.vae.model",
+    "src.co4icf.evolve",
+    "src.dnn",
+    "src.dnn.model",
+    "src.dnn.infer",
+    "scripts",
+]
+
+[tool.setuptools.package-data]
+"src.co4icf.surrogate" = ["configs/*.yaml"]
+"src.co4icf.vae" = ["configs/*.yaml"]
+"src.co4icf.evolve" = ["configs/*.yaml"]
+
+# ---------------------------------------------------------------------------
+# Ruff
+# ---------------------------------------------------------------------------
+[tool.ruff]
+line-length    = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "A", "C4"]
+ignore = ["E501"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending  = "lf"

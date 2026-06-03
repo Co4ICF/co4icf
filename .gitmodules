@@ -1,0 +1,7 @@
+[submodule "src/stable-baselines3"]
+	path = src/stable-baselines3
+	url = https://github.com/DLR-RM/stable-baselines3.git
+
+[submodule "src/co4icf/pipeline/simu"]
+	path = src/co4icf/pipeline/simu
+	url = git@github.com:zty624/simu.git

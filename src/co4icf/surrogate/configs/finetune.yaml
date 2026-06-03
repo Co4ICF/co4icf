@@ -1,0 +1,79 @@
+hydra:
+  run:
+    dir: ckpts/finetune/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  sweep:
+    dir: ckpts/finetune/sweep/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+is_debug: false
+seed: 42
+
+logging:
+  backend: wandb
+  wandb:
+    project: ICF_ML
+    wandb_run_name: rebuttal_finetune_wopc_${now:%Y-%m-%d}_${now:%H-%M-%S}
+    resume_id: null
+    mode: offline
+    notes: ${model.name}__ckpt=${optim.finetune.init_ckpt}
+
+exporter:
+  n_save_samples: 0
+  eval_interval: 100
+  save_interval: 1000
+  keep_last_n_checkpoints: 1
+  last_per_updates: 1000
+  save_best: true
+  out_dir: ckpts/finetune/${now:%Y-%m-%d}/${now:%H-%M-%S}
+  ema_dir: ckpts/finetune/ema/${now:%Y-%m-%d}/${now:%H-%M-%S}
+
+data:
+  database_path: data/simu/swae_0207.jsonl
+  target_quantities: [
+    'new_ablation_mass_avg_density',
+    'new_ablation_mass_avg_velocity',
+    'new_ablation_mass_avg_temperature',
+    'ablation_boundary',
+    'new_ablation_boundary_radius',
+  ]
+
+dataloader:
+  train_batch_size: 128
+  val_batch_size: 128
+  test_batch_size: 128
+  train_split: 0.8
+  val_split: 0.15
+  test_split: 0.05
+  num_workers: 64
+
+optim:
+  epochs: 500
+  learning_rate: 5e-5
+  start_lr: 5e-5
+  num_warmup_updates: 2
+  grad_accumulation_steps: 1
+  max_grad_norm: 1.0
+  patience: 20
+  ema:
+    use_ema: false
+    ema_decay: 0.999
+  loss_lambdas:
+    use_l2_decay: true
+    l2_decay_loss: 0.001
+    loss_m: 0
+    loss_p: 0
+    loss_E: 0
+  finetune:
+    enabled: true
+    init_ckpt: /inspire/hdd/project/video-generation/chenxie-25019/tengyue/icf_ml_framework_/ckpts/debug/2026-04-11/14-34-16
+
+model:
+  name: attentionmlp
+  input_dim: 163
+  output_dim: 800
+  hidden_dim: 256
+  attn_layers: 8
+  heads: 8
+  dim_head: 32
+  dropout: 0.1
+  rope_time_tokens: 160
+  rope_theta: 1000.0
