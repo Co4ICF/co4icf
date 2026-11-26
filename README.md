@@ -1,6 +1,6 @@
 # Co4ICF
 
-Official implementation of Co4ICF.
+Official implementation of Co4ICF, a framework for pulse generation, surrogate modeling, and optimization in inertial confinement fusion (ICF).
 
 <!-- If you find this work useful, please cite: -->
 
