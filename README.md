@@ -2,7 +2,15 @@
 
 Official implementation of Co4ICF, a framework for pulse generation, surrogate modeling, and optimization in inertial confinement fusion (ICF).
 
-<!-- If you find this work useful, please cite: -->
+**Co4ICF: Co-evolving Physics-Informed Surrogate and RL-based Pulse Optimizer for Inertial Confinement Fusion**
+
+Jiatong Zhao, Tengyue Zhang, Yuhan Wang, Fuyuan Wu, and Junchi Yan
+
+[ACM Digital Library](https://doi.org/10.1145/3770855.3818998) · [arXiv](https://arxiv.org/abs/2607.10366) · [Paper PDF](https://arxiv.org/pdf/2607.10366)
+
+## News
+
+- 🎉 Our paper was accepted at **KDD 2026** and is now available in the [conference proceedings](https://doi.org/10.1145/3770855.3818998).
 
 ## Overview
 
